@@ -1,6 +1,10 @@
-export const lz = (n: number | string) => `0${n}`.slice(-2);
-
-export const toIsoDate = (date: string) => {
-	const [day, month, year] = date.split(".");
-	return `${year}-${lz(month)}-${lz(day)}`;
+/** «11.11.2024 09:00:00» (московское время, UTC+3) -> ISO-строка в UTC. */
+export const toMoscowIso = (value: string | undefined): string | undefined => {
+	const match = value?.match(
+		/^(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}:\d{2}:\d{2})$/
+	);
+	if (!match) return undefined;
+	const [, day, month, year, time] = match;
+	const date = new Date(`${year}-${month}-${day}T${time}+03:00`);
+	return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
 };
