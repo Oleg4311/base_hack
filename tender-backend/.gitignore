@@ -54,3 +54,10 @@ pids
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Локальная база парсера
+prisma/*.sqlite
+prisma/*.sqlite-journal
+
+# Результаты ts-сборки рядом с исходниками
+src/**/*.js

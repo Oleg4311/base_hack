@@ -1,0 +1,113 @@
+<!doctype html>
+<!--
+  СИНТЕТИЧЕСКАЯ страница для тестов и демо: повторяет структуру разметки
+  страницы котировочной сессии (имена компонентов и подписи полей), но все
+  значения выдуманы. Это не копия страницы портала.
+-->
+<html lang="ru">
+	<body>
+		<div id="procedure-page-layout__main-info">
+			<div class="ProcedurePageLayoutStyles__EntityNumber-sc-test-1">
+				Котировочная сессия <b><span>1000001</span></b>
+			</div>
+			<div id="state-indicator"><div class="content"><span>Активная</span></div></div>
+			<div class="ui blue large header"><span>Тестовая поставка канцтоваров</span></div>
+			<div class="LabeledValue-sc-test-0">
+				<label>Условия исполнения контракта</label>
+				<div>Электронное исполнение <img src="/static/info.svg" /></div>
+			</div>
+			<div class="LabeledValue-sc-test-0">
+				<label>Обеспечение исполнения контракта</label>
+				<div>Не требуется</div>
+			</div>
+			<div class="LabeledValue-sc-test-0">
+				<label>Заказчик</label>
+				<div><a href="/companyProfile/customer/1">Тестовый заказчик</a></div>
+			</div>
+			<div class="LabeledValue-sc-test-0">
+				<label>Заключение происходит в соответствии с законом</label>
+				<div>44-ФЗ</div>
+			</div>
+			<div id="auction-view-main-info__dates" class="LabeledValue-sc-test-0">
+				<label>Даты проведения (МСК)</label>
+				<div>c 11.11.2024 09:00:00 по 12.11.2024 01:30:00</div>
+			</div>
+		</div>
+
+		<div id="auction-view__tab-container">
+			<!-- Позиция 1: с раскрытыми подробностями -->
+			<div class="AuctionViewSpecificationCardStyles__CardContainer-sc-test-0">
+				<img src="/newapi/api/Core/Thumbnail/1/80/80" />
+				<a class="AuctionViewSpecificationCardStyles__CardHeader-sc-test-1">Ручка шариковая</a>
+				<div class="LabeledValue-sc-test-0"><label>Количество</label><div>10 шт</div></div>
+				<div class="LabeledValue-sc-test-0"><label>Цена за ед.</label><div>25 ₽</div></div>
+				<div class="LabeledValue-sc-test-0">
+					<label>Общая стоимость</label>
+					<div><div class="AuctionViewSpecificationCardStyles__CardHeader-sc-test-1">250 ₽</div></div>
+				</div>
+				<span class="show-more-button">Скрыть подробную информацию</span>
+				<div id="auction-spec__additional-info">
+					<div class="row">
+						<div><label>Код ОКПД2</label><div>32.99.12</div></div>
+						<div><label>Наименование ОКПД2</label><div>Ручки шариковые</div></div>
+					</div>
+					<div class="row">
+						<div><label>Код КПГЗ</label><div>01.01</div></div>
+						<div><label>Наименование КПГЗ</label><div>Канцелярия</div></div>
+					</div>
+					<div class="row">
+						<div><label>Модель</label><div>Т-1</div></div>
+						<div><label>Производитель</label><div>Тестовый производитель</div></div>
+					</div>
+					<div class="row"><div>Характеристики</div></div>
+					<div class="row">
+						<div><span class="AuctionViewSpecificationCardStyles__CharacteristicTableName-sc-test-6">Цвет чернил</span></div>
+						<div><span class="EllipsedSpan__WordBreakSpan-sc-test-0">Синий</span></div>
+					</div>
+					<div class="row">
+						<div><span class="AuctionViewSpecificationCardStyles__CharacteristicTableName-sc-test-6">Толщина линии</span></div>
+						<div><span class="EllipsedSpan__WordBreakSpan-sc-test-0">0,7 мм</span></div>
+					</div>
+					<div class="row"><div>График поставки</div></div>
+					<div class="row">
+						<div><label>Даты поставки</label><div>от 1 до 14 календарных дней</div></div>
+						<div><label>Количество</label><div>10</div></div>
+						<div><label>Адрес</label><div>Тестовый адрес, 1</div></div>
+						<div><label>Детали поставки</label><div></div></div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Позиция 2: свои подробности (тот же id, как на портале) -->
+			<div class="AuctionViewSpecificationCardStyles__CardContainer-sc-test-0">
+				<img src="https://zakupki.mos.ru/newapi/api/Core/Thumbnail/2/80/80" />
+				<a class="AuctionViewSpecificationCardStyles__CardHeader-sc-test-1">Бумага офисная</a>
+				<div class="LabeledValue-sc-test-0"><label>Количество</label><div>3 упак</div></div>
+				<div class="LabeledValue-sc-test-0"><label>Цена за ед.</label><div>400 ₽</div></div>
+				<div class="LabeledValue-sc-test-0">
+					<label>Общая стоимость</label>
+					<div><div class="AuctionViewSpecificationCardStyles__CardHeader-sc-test-1">1 200 ₽</div></div>
+				</div>
+				<span class="show-more-button">Скрыть подробную информацию</span>
+				<div id="auction-spec__additional-info">
+					<div class="row">
+						<div><label>Код ОКПД2</label><div>17.12.14</div></div>
+						<div><label>Наименование ОКПД2</label><div>Бумага</div></div>
+					</div>
+					<div class="row"><div>Характеристики</div></div>
+					<div class="row">
+						<div><span class="AuctionViewSpecificationCardStyles__CharacteristicTableName-sc-test-6">Формат</span></div>
+						<div><span class="EllipsedSpan__WordBreakSpan-sc-test-0">A4</span></div>
+					</div>
+					<div class="row"><div>График поставки</div></div>
+					<div class="row">
+						<div><label>Даты поставки</label><div>c 01.01.2025 по 31.01.2025</div></div>
+						<div><label>Количество</label><div>3</div></div>
+						<div><label>Адрес</label><div>Тестовый адрес, 2</div></div>
+						<div><label>Детали поставки</label><div>До подъезда</div></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
