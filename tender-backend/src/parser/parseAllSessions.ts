@@ -80,9 +80,7 @@ const collectLinks = async () => {
 				},
 			});
 		} catch (err) {
-			console.error(
-				`${links[i]}: ${err instanceof Error ? err.message : err}`
-			);
+			console.error(`${links[i]}: ${err instanceof Error ? err.message : err}`);
 		}
 	}
 

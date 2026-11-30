@@ -21,7 +21,5 @@ export const normalizeSessionUrl = (input: unknown): string | null => {
 		url.password === "";
 	const match = url.pathname.match(/^\/auction\/(\d+)\/?$/);
 
-	return allowed && match
-		? `https://zakupki.mos.ru/auction/${match[1]}`
-		: null;
+	return allowed && match ? `https://zakupki.mos.ru/auction/${match[1]}` : null;
 };

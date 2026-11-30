@@ -4,6 +4,7 @@ import { createServer, Server } from "http";
 import { AddressInfo } from "net";
 import { readFileSync } from "fs";
 import { join } from "path";
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 import request = require("supertest");
 import { AppModule } from "../src/app.module";
 import { getContent } from "../src/parser/parseQuotationSession";
@@ -92,7 +93,9 @@ describe("API (e2e)", () => {
 			expect(received[0].body.title).toBe("Тестовая поставка канцтоваров");
 			expect(received[0].body.specifications).toHaveLength(2);
 			expect(received[0].body.file.originalname).toBe("spec.docx");
-			expect(received[0].body.file.buffer.data).toEqual([...Buffer.from("doc")]);
+			expect(received[0].body.file.buffer.data).toEqual([
+				...Buffer.from("doc"),
+			]);
 			expect(page.goto).toHaveBeenCalledWith(url, expect.anything());
 			expect(browser.close).toHaveBeenCalledTimes(1);
 		}
