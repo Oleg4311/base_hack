@@ -14,49 +14,28 @@ import {
 	Button,
 	Card,
 	Flex,
+	Loader,
 } from "@gravity-ui/uikit";
 import axios from "axios";
-import { Check, Xmark } from "@gravity-ui/icons";
+import { CircleInfo, Xmark } from "@gravity-ui/icons";
+import {
+	buildFormData,
+	CheckResult,
+	criteria,
+	DEFAULT_API_URL,
+	runCheck,
+} from "./checks";
 
-const criteria = [
-	{
-		name: "1. Проверка наименования",
-		endpoint: "/quotation-sessions/check_title",
-	},
-	{
-		name: '2. Проверка поля "обеспечение исполнения контракта"',
-		endpoint: "/quotation-sessions/check_contract_enforced",
-	},
-	// { name: "3. Проверка наличия сертификатов/лицензий" },
-	// { name: "4. Проверка графика поставки и этапа поставки" },
-	{
-		name: "5. Проверка внешнего вида товаров",
-		endpoint: "/quotation-sessions/check_photo",
-	},
-	// { name: "6. Проверка начального и максимального значения цены контракта" },
-	// {
-	// 	name: "7. Проверка наименования и значения характеристики спецификации закупки.",
-	// },
-	// { name: "8. Проверка количества товаров спецификации закупки." },
-	// { name: "9. Проверка количества характеристик." },
-];
+const API_URL = import.meta.env.VITE_API_URL || DEFAULT_API_URL;
 
 export const App: React.FC = () => {
 	const [url, setUrl] = useState("");
 	const [file, setFile] = useState<File | null>(null);
 	const inputFileRef = useRef<HTMLInputElement | null>(null);
-	const [responses, setResponses] = useState<Record<string, boolean | null>>({
-		"1. Проверка наименования": null,
-		'2. Проверка поля "обеспечение исполнения контракта"': null,
-		// "3. Проверка наличия сертификатов/лицензий": null,
-		// "4. Проверка графика поставки и этапа поставки": null,
-		"5. Проверка внешнего вида товаров": null,
-		// "6. Проверка начального и максимального значения цены контракта": null,
-		// "7. Проверка наименования и значения характеристики спецификации закупки.":
-		// 	null,
-		// "8. Проверка количества товаров спецификации закупки.": null,
-		// "9. Проверка количества характеристик.": null,
-	});
+	const [selected, setSelected] = useState<string[]>([]);
+	const [results, setResults] = useState<Record<string, CheckResult>>({});
+
+	const loading = Object.values(results).some(r => r.state === "loading");
 
 	const fileChangeHandler = useCallback<ChangeEventHandler<HTMLInputElement>>(
 		event => {
@@ -66,38 +45,33 @@ export const App: React.FC = () => {
 		[]
 	);
 
+	const toggle = useCallback((name: string) => {
+		setSelected(prev =>
+			prev.includes(name) ? prev.filter(n => n !== name) : [...prev, name]
+		);
+	}, []);
+
 	const submitHandler = useCallback<FormEventHandler>(
 		async event => {
 			event.preventDefault();
 
-			const form = event.target as HTMLFormElement;
+			const chosen = criteria.filter(c => selected.includes(c.name));
+			// Результаты прошлого запуска убираются: они относятся к другим данным.
+			setResults(
+				Object.fromEntries(chosen.map(c => [c.name, { state: "loading" }]))
+			);
+			const formData = buildFormData(url, file);
 
-			const formData = new FormData(form);
-			formData.set("url", url);
-			if (file) {
-				formData.set("file", file);
-			}
-
-			const criteriaData = formData.getAll("criteria") as string[];
-
-			criteriaData.map(async name => {
-				const endpoint = criteria.find(c => c.name === name)?.endpoint;
-
-				if (endpoint) {
-					try {
-						await axios.post<[percent: number, status: string]>(
-							`${import.meta.env.VITE_API_URL}${endpoint}`,
-							formData
-						);
-						setResponses(prev => ({ ...prev, [name]: true }));
-						// eslint-disable-next-line @typescript-eslint/no-unused-vars
-					} catch (err) {
-						setResponses(prev => ({ ...prev, [name]: false }));
-					}
-				}
-			});
+			await Promise.all(
+				chosen.map(async ({ name, endpoint }) => {
+					const result = await runCheck(() =>
+						axios.post(`${API_URL}${endpoint}`, formData)
+					);
+					setResults(prev => ({ ...prev, [name]: result }));
+				})
+			);
 		},
-		[file, url]
+		[file, url, selected]
 	);
 
 	const removeFile = useCallback(() => {
@@ -105,21 +79,24 @@ export const App: React.FC = () => {
 			return;
 		}
 		setFile(null);
-		inputFileRef.current.files = null;
 		inputFileRef.current.value = "";
 	}, []);
 
 	return (
 		<div className={styles.container}>
+			<Text variant="header-2" className={styles.title}>
+				Проверка котировочных сессий
+			</Text>
 			<form className={styles.form} onSubmit={submitHandler}>
 				<TextInput
 					value={url}
 					onUpdate={value => setUrl(value)}
 					label="URL-адрес котировочной сессии"
+					placeholder="https://zakupki.mos.ru/auction/<номер>"
 				/>
 				<div className={styles.fileField}>
 					{file && (
-						<Button onClick={removeFile}>
+						<Button onClick={removeFile} title="Убрать файл">
 							<Icon data={Xmark} />
 						</Button>
 					)}
@@ -143,32 +120,55 @@ export const App: React.FC = () => {
 				<Card className={styles.checkboxes}>
 					{criteria.map(({ name }) => (
 						<Flex gap={2} key={name}>
-							<input id={name} type="checkbox" name="criteria" value={name} />
+							<input
+								id={name}
+								type="checkbox"
+								checked={selected.includes(name)}
+								onChange={() => toggle(name)}
+							/>
 							<label htmlFor={name}>{name}</label>
 						</Flex>
 					))}
 				</Card>
 
-				<Button type="submit" view="action" size="l">
+				<Button
+					type="submit"
+					view="action"
+					size="l"
+					loading={loading}
+					disabled={!url.trim() || selected.length === 0}
+				>
 					Проверить
 				</Button>
 			</form>
 			<div className={styles.checks}>
-				{Object.entries(responses).map(([name, status]) => (
-					<Card className={styles.check} key={name}>
-						<div className={styles.checkStatus}>
-							{status === true ? (
-								<Icon data={Check} stroke="green" />
-							) : status === false ? (
-								<Icon data={Xmark} stroke="red" />
-							) : null}
-						</div>
-						<Flex justifyContent="space-between">
-							<div className={styles.checkName}>{name}</div>
-							{/* {status?.[0] && <Label>{status[0]}</Label>} */}
-						</Flex>
-					</Card>
-				))}
+				{criteria.map(({ name }) => {
+					const result = results[name];
+					return (
+						<Card className={styles.check} key={name}>
+							<div className={styles.checkStatus}>
+								{result?.state === "loading" ? (
+									<Loader size="s" />
+								) : result?.state === "answered" ? (
+									<Icon data={CircleInfo} />
+								) : result?.state === "failed" ? (
+									<Icon data={Xmark} className={styles.failed} />
+								) : null}
+							</div>
+							<div>
+								<div>{name}</div>
+								{result && result.state !== "loading" && (
+									<Text
+										className={styles.checkText}
+										color={result.state === "failed" ? "danger" : "secondary"}
+									>
+										{result.text}
+									</Text>
+								)}
+							</div>
+						</Card>
+					);
+				})}
 			</div>
 		</div>
 	);
