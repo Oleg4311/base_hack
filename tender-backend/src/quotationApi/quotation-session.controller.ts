@@ -8,6 +8,11 @@ import {
 import { QuotationSessionService } from "./quotation-session.service";
 import { FileInterceptor } from "@nestjs/platform-express";
 
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
+
+const fileInterceptor = () =>
+	FileInterceptor("file", { limits: { fileSize: MAX_FILE_SIZE, files: 1 } });
+
 @Controller("quotation-sessions")
 export class QuotationSessionController {
 	constructor(
@@ -15,32 +20,29 @@ export class QuotationSessionController {
 	) {}
 
 	@Post("check_title")
-	@UseInterceptors(FileInterceptor("file"))
+	@UseInterceptors(fileInterceptor())
 	async checkTitle(@UploadedFile() file, @Body("url") url: string) {
-		const endpointUrl = "http://127.0.0.1:5300/api/check_title";
 		return await this.quotationSessionService.processAndSendToEndpoint(
 			{ url, file },
-			endpointUrl
+			"check_title"
 		);
 	}
 
 	@Post("check_contract_enforced")
-	@UseInterceptors(FileInterceptor("file"))
+	@UseInterceptors(fileInterceptor())
 	async checkContractEnforced(@UploadedFile() file, @Body("url") url: string) {
-		const endpointUrl = "http://127.0.0.1:5300/api/check_contract_enforced";
 		return await this.quotationSessionService.processAndSendToEndpoint(
 			{ url, file },
-			endpointUrl
+			"check_contract_enforced"
 		);
 	}
 
 	@Post("check_photo")
-	@UseInterceptors(FileInterceptor("file"))
+	@UseInterceptors(fileInterceptor())
 	async checkPhoto(@UploadedFile() file, @Body("url") url: string) {
-		const endpointUrl = "http://127.0.0.1:5300/api/check_photo";
 		return await this.quotationSessionService.processAndSendToEndpoint(
 			{ url, file },
-			endpointUrl
+			"check_photo"
 		);
 	}
 }
