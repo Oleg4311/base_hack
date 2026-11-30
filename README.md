@@ -122,7 +122,7 @@ cd frontend-mvp && npm test
 
 ## Доработки после хакатона
 
-Состояние на конец хакатона отмечено тегом [`hackathon`](https://github.com/Oleg4311/quotation-session-check/tree/hackathon). Всё перечисленное сделано позже с помощью Claude Code.
+Состояние на конец хакатона отмечено тегом [`hackathon`](https://github.com/Oleg4311/quotation-session-check/tree/hackathon). Всё перечисленное сделано позже.
 
 - Парсер переписан под нынешнюю вёрстку портала: на проверенных страницах прежние селекторы ничего не находили.
 - Исправлено: подробности первой позиции приписывались всем остальным; `parse-all` дважды читал первую страницу реестра; время сессии зависело от часового пояса сервера; браузер не закрывался при ошибке.
@@ -149,4 +149,4 @@ cd frontend-mvp && npm test
 
 A hackathon prototype (7–9 November 2024) for checking quotation sessions on the Moscow supplier portal. A React UI sends a session URL and an optional specification file to a NestJS API, which scrapes the page with Puppeteer and forwards the data to a separate checking service. **That service is not part of this repository**; `tools/ml-stub` is a placeholder that checks nothing. Three of the nine listed criteria are wired up.
 
-Run with `docker compose up --build`, then open <http://localhost:5173>. Team (see commit history): Oleg ([Oleg4311](https://github.com/Oleg4311), full-stack developer) and Artem Netsvetaev. Post-hackathon fixes, tests, CI and docs were made with Claude Code; the hackathon state is tagged `hackathon`.
+Run with `docker compose up --build`, then open <http://localhost:5173>. Team (see commit history): Oleg ([Oleg4311](https://github.com/Oleg4311), full-stack developer) and Artem Netsvetaev. Post-hackathon fixes, tests, CI and docs were made later; the hackathon state is tagged `hackathon`.
