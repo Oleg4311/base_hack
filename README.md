@@ -1,6 +1,6 @@
 # Проверка котировочных сессий
 
-[![CI](https://github.com/Oleg4311/base_hack/actions/workflows/ci.yml/badge.svg)](https://github.com/Oleg4311/base_hack/actions/workflows/ci.yml)
+[![CI](https://github.com/Oleg4311/quotation-session-check/actions/workflows/ci.yml/badge.svg)](https://github.com/Oleg4311/quotation-session-check/actions/workflows/ci.yml)
 
 Хакатонный прототип (7–9 ноября 2024): по адресу котировочной сессии на [Портале поставщиков](https://zakupki.mos.ru) сервер разбирает страницу и передаёт данные вместе с файлом техзадания во внешний сервис проверок.
 
@@ -122,7 +122,7 @@ cd frontend-mvp && npm test
 
 ## Доработки после хакатона
 
-Состояние на конец хакатона отмечено тегом [`hackathon`](https://github.com/Oleg4311/base_hack/tree/hackathon). Всё перечисленное сделано позже.
+Состояние на конец хакатона отмечено тегом [`hackathon`](https://github.com/Oleg4311/quotation-session-check/tree/hackathon). Всё перечисленное сделано позже.
 
 - Парсер переписан под нынешнюю вёрстку портала: на проверенных страницах прежние селекторы ничего не находили.
 - Исправлено: подробности первой позиции приписывались всем остальным; `parse-all` дважды читал первую страницу реестра; время сессии зависело от часового пояса сервера; браузер не закрывался при ошибке.
