@@ -36,6 +36,13 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm run test:e2e
+      - name: Load demo data into SQLite
+        env:
+          DATABASE_URL: file:./ci.sqlite
+        run: |
+          npm run db:deploy
+          npm run db:seed
+          node -e 'const { PrismaClient } = require("@prisma/client"); const p = new PrismaClient(); p.session.count().then(n => { console.log(n); process.exitCode = n === 20 ? 0 : 1; }).finally(() => p.$disconnect())'
 
   frontend-mvp:
     runs-on: ubuntu-latest
