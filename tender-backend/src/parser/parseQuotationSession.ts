@@ -9,19 +9,25 @@ const DETAILS_TIMEOUT = 20_000;
 
 /** Раскрывает позиции по одной и ждёт, пока вместо заглушки появятся данные. */
 const expandSpecifications = async (page: Page) => {
-	for (const card of await page.$$(SELECTORS.card)) {
+	const cards = await page.$$(SELECTORS.card);
+	for (const [index, card] of cards.entries()) {
 		const button = await card.$(SELECTORS.showMore);
 		if (!button) continue;
 		await button.evaluate(el => (el as HTMLElement).click());
-		await page.waitForFunction(
-			(element, selector) => {
-				const details = element.querySelector(selector);
-				return Boolean(details) && !element.querySelector(".ui.placeholder");
-			},
-			{ timeout: DETAILS_TIMEOUT },
-			card,
-			SELECTORS.additionalInfo
-		);
+		try {
+			await page.waitForFunction(
+				(element, selector) =>
+					element.querySelector(selector) !== null &&
+					element.querySelector(".ui.placeholder") === null,
+				{ timeout: DETAILS_TIMEOUT, polling: 500 },
+				card,
+				SELECTORS.additionalInfo
+			);
+		} catch {
+			throw new Error(
+				`Не загрузились подробности позиции ${index + 1} из ${cards.length}`
+			);
+		}
 	}
 };
 
