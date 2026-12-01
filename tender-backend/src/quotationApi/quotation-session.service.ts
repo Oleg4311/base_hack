@@ -12,9 +12,7 @@ import { normalizeSessionUrl } from "../parser/sessionUrl";
 import { getAppConfig } from "../config/app.config";
 
 export type CheckName =
-	| "check_title"
-	| "check_contract_enforced"
-	| "check_photo";
+	"check_title" | "check_contract_enforced" | "check_photo";
 
 const EXTERNAL_TIMEOUT = 120_000;
 
